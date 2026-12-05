@@ -33,8 +33,11 @@ export function CareerSection({ projects, company, period }: CareerSectionProps)
   const t = useTranslations('career');
   const { lang } = useLang();
 
-  const regularProjects = projects.filter((p) => !p.internal);
-  const internalProjects = projects.filter((p) => p.internal);
+  // 현재 회사 프로젝트는 현재 회사 머리 아래에, 나머지는 이전 회사 아래에 둔다
+  const currentProjects = projects.filter((p) => p.company === profile.company);
+  const prevProjects = projects.filter((p) => p.company !== profile.company);
+  const regularProjects = prevProjects.filter((p) => !p.internal);
+  const internalProjects = prevProjects.filter((p) => p.internal);
 
   function renderCard(proj: Project, i: number) {
     const maxTags = 5;
@@ -129,21 +132,31 @@ export function CareerSection({ projects, company, period }: CareerSectionProps)
           <p className="pf-p-sec">{t('sub')}</p>
         </div>
 
-        {/* 현재 회사 - 프로젝트 카드 없이 요약만 */}
+        {/* 현재 회사 - 프로젝트 카드가 있으면 카드로, 없으면 요약 목록으로 */}
         <div className="pf-career-head reveal" style={{ alignItems: 'flex-start', flexWrap: 'wrap' }}>
-          <span className="pf-career-logo" style={{ fontWeight: 800, fontSize: 17, color: '#0f172a' }}>TEN</span>
+          <span className="pf-career-logo">
+            <Image src="/ten_logo.png" alt="TEN" width={176} height={38} style={{ objectFit: 'contain', width: '100%', height: '100%', padding: 6 }} />
+          </span>
           <div style={{ flex: '1 1 260px', minWidth: 0 }}>
             <div className="pf-career-co">{profile.company}</div>
             <div className="pf-career-period">{lang === 'en' ? profile.periodEn : profile.period}</div>
-            <ul style={{ margin: '12px 0 0', paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14.5, color: 'var(--pf-text-dim)', listStyle: 'disc' }}>
-              {(lang === 'en' ? profile.currentWorkEn : profile.currentWork).map((w, i) => <li key={i}>{w}</li>)}
-            </ul>
+            {currentProjects.length === 0 && (
+              <ul style={{ margin: '12px 0 0', paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 14.5, color: 'var(--pf-text-dim)', listStyle: 'disc' }}>
+                {(lang === 'en' ? profile.currentWorkEn : profile.currentWork).map((w, i) => <li key={i}>{w}</li>)}
+              </ul>
+            )}
           </div>
           <div className="pf-career-tenure">
             {lang === 'en' ? 'Current' : '재직 중'}<br />
             <span style={{ color: 'var(--pf-text-mute)' }}>{lang === 'en' ? profile.positionEn : profile.position}</span>
           </div>
         </div>
+
+        {currentProjects.length > 0 && (
+          <div className="pf-proj-grid" style={{ marginBottom: 34 }}>
+            {currentProjects.map((proj, i) => renderCard(proj, i))}
+          </div>
+        )}
 
         <div className="pf-career-head reveal">
           <span className="pf-career-logo">
