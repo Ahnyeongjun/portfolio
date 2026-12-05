@@ -5,7 +5,7 @@ export const career: CareerInfo = {
   position: '인프라 엔지니어',
   period: '2026.11 ~ 현재',
   duration: '총 경력 5년차',
-  description: 'GPU 클러스터용 AI 플랫폼의 에어갭 설치기 개선 - Helm 병렬 설치(DAG) 구현·검증, 설치 패키지 이미지 누락 검사',
+  description: 'GPU 클러스터용 AI 플랫폼의 에어갭 설치기 개선 - Helm 병렬 설치(DAG) 구현·검증, 설치 패키지 이미지 누락 검사, 설치 기록 기반 업그레이드, 기존 노드를 건드리지 않는 노드 추가',
 };
 
 /** 이전 경력 */
