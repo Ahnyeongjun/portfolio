@@ -116,7 +116,7 @@ export function AipubInstallerRetrospective({ description }: { description?: str
       {/* 도입부 */}
       {description && <p>{description}</p>}
       <p>
-        제 역할은 이 설치기를 <Highlight>더 빠르고 안전하게</Highlight> 만드는 것입니다. 아래 수치는 모두
+        제 역할은 이 설치기의 <Highlight>설치 시간을 줄이고, 업그레이드와 노드 추가가 운영 중인 워크로드를 건드리지 않게</Highlight> 하는 것입니다. 아래 수치는 모두
         사내 테스트 클러스터에서 잰 값이고, &quot;리뷰 중&quot;이라고 적은 항목만 아직 팀 저장소에 반영되기 전입니다.
       </p>
 
@@ -261,7 +261,7 @@ export function AipubInstallerRetrospective({ description }: { description?: str
             바깥 S3로 백업을 보낼 수도 있습니다.
           </p>
           <p>
-            테스트 클러스터 이전 시험에서 <Highlight>쓰기 정지 89초</Highlight>였고, 팀 저장소에 반영했습니다.
+            테스트 클러스터 이전 시험에서 <Highlight>쓰기가 89초 멈췄고</Highlight>, 팀 저장소에 반영했습니다.
           </p>
         </AccordionSection>
 
@@ -276,7 +276,7 @@ export function AipubInstallerRetrospective({ description }: { description?: str
             IP를 고정하는 기능을, 켜고 끌 수 있는 선택 기능으로 작성했습니다.
           </p>
           <p>
-            테스트 클러스터에서 게이트웨이 노드를 내렸을 때 <Highlight>끊김 약 20초</Highlight>였고, 팀 저장소에 반영했습니다.
+            테스트 클러스터에서 게이트웨이 노드를 내렸을 때 <Highlight>약 20초 끊겼고</Highlight>, 팀 저장소에 반영했습니다.
           </p>
         </AccordionSection>
 
