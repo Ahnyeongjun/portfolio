@@ -52,6 +52,8 @@ export interface DocProject {
   logo?: string;
   screenshot?: string;
   archImage?: string;
+  /** 이력서(/resume) 전용 - true면 이력서 프로젝트 목록에서 뺀다(경력 칸에서 이미 다룬 프로젝트). 포폴엔 그대로 나온다. */
+  resumeHide?: boolean;
   /** 포폴(/portfolio-pdf) 전용 - 개요 밑에 태그+화살표 체인으로 보여줄 전체 아키텍처/요청 흐름. archImage 대체용. */
   archFlow?: { step: string; desc: string }[];
 }
@@ -720,6 +722,7 @@ export const PROFILE_PLATFORM = {
   ],
 
   highlights: [
+    { v: "336~358초 → 137~150초", l: "Helm 병렬 설치 · 텐(TEN)" },
     { v: "1~2일 → 2~3시간", l: "클러스터 프로비저닝 자동화 · 사내 공통" },
     { v: "11.22% → 0%", l: "배포 후 에러율(50VU 기준) · KARI" },
     { v: "4시간 → 20분", l: "최난도 장애 원인분석 단축 · NIPA" },
@@ -789,6 +792,90 @@ export const PROFILE_PLATFORM = {
   },
 
   projects: [
+    {
+      title: "AIPub 에어갭 설치기 개선",
+      company: "텐(TEN)",
+      period: "2026.11. ~ 진행 중",
+      badge: "설치기 개선 담당",
+      resumeHide: true,
+      stack: ["Kubernetes", "Helm", "helmfile", "Ansible", "Go", "Cilium", "kube-vip", "CloudNativePG", "RustFS (S3)", "OpenSearch", "Fluent Bit", "Jenkins"],
+      desc: "AIPub은 GPU 클러스터 위에서 AI 워크로드를 운영하는 플랫폼으로, 프로젝트와 워크로드, GPU 분할을 자체 CRD와 컨트롤러, GPU 스케줄러로 다룹니다. 인터넷이 없는 고객사 환경에 이 플랫폼을 까는 설치기(Kubernetes, Helm, Ansible)를 맡아 설치 시간을 줄이고, 업그레이드와 노드 추가가 운영 중인 워크로드를 건드리지 않게 고치고 있습니다. 수치는 모두 사내 테스트 클러스터에서 잰 값입니다.",
+      logo: "/aipub_logo.png",
+      archFlow: [
+        { step: "패키징", desc: "이미지 대조, 태그에서만" },
+        { step: "사전 점검", desc: "설치 기록과 비교" },
+        { step: "CRD 먼저", desc: "자체 CRD, 컨트롤러" },
+        { step: "병렬 설치", desc: "DAG 러너 또는 helmfile" },
+        { step: "설치 기록", desc: "모듈별 버전" },
+      ],
+      blocks: [
+        {
+          label: "Helm 차트 순차 설치 → 의존 관계를 따라 병렬 설치, 336~358초 → 137~150초",
+          asisTags: ["차트 하나씩 순서대로", "336~358초"],
+          tobeTags: ["의존 관계 따라 병렬", "137~150초"],
+          situation: "플랫폼 설치 단계가 Helm 차트를 정해진 순서대로 하나씩 설치해, 서로 관계없는 차트도 앞 차트가 끝나기를 기다렸습니다.",
+          cause: "순서가 목록 하나로만 정해져 있어 어떤 차트가 어떤 차트를 실제로 기다려야 하는지 드러나 있지 않았습니다.",
+          actions: [
+            "차트 사이의 의존 관계를 먼저 정리했습니다. 자체 CRD와 컨트롤러로 동작하는 플랫폼이라 CRD를 먼저 올리는 순서는 지키도록 했습니다.",
+            "그 관계를 따라 병렬로 설치하는 두 방식, 자체 DAG 러너와 helmfile을 각각 구현해 같은 클러스터에서 비교했습니다.",
+          ],
+          result: "테스트 클러스터에서 해당 단계가 336~358초에서 DAG 137~150초, helmfile 151초로 줄었습니다.",
+          brief: [
+            "Helm 차트를 하나씩 순서대로 설치해, 관계없는 차트도 앞 차트를 기다렸습니다.",
+            "의존 관계를 따라 병렬로 설치하는 DAG 러너와 helmfile을 구현해 비교했고, 336~358초가 137~150초로 줄었습니다.",
+          ],
+        },
+        {
+          label: "업그레이드를 되짚을 수 있게 - 이미지 대조, 설치 기록, 태그에서만 패키징",
+          asisTags: ["누락 이미지는 현장에서 발견", "설치 버전은 사람 기억"],
+          tobeTags: ["패키징 때 대조", "클러스터에 설치 기록"],
+          situation: "에어갭 현장에서는 패키지에 이미지가 하나라도 빠지면 받아 올 방법이 없는데, 빠진 이미지는 현장 설치 중에야 드러났습니다. 클러스터에 어느 버전이 깔렸는지, 그 패키지가 어느 코드인지도 남지 않았습니다.",
+          cause: "",
+          actions: [
+            "설치에 필요한 이미지 목록을 설치기에 두고, 패키저가 패키징 단계에서 그 목록과 대조하게 했습니다.",
+            "설치기가 모듈별 설치 버전을 클러스터에 기록하고, 설치 TUI가 그 기록을 읽어 사전 점검과 실행 계획에 쓰게 했습니다.",
+            "릴리스는 같은 이름의 태그에서만 패키징하고 패키지에 커밋과 태그를 남기게 했습니다. 빌드와 릴리스는 Jenkins가 맡습니다.",
+          ],
+          result: "업그레이드 절차 문서와 함께 팀 저장소에 반영했습니다. 현장에 깔린 버전을 클러스터에서 바로 확인할 수 있게 됐습니다.",
+        },
+        {
+          label: "플랫폼 DB 분리와 클러스터 안 S3 스토리지 구축 - 이전 시 쓰기 정지 89초",
+          asisTags: ["플랫폼 DB가 다른 구성요소 DB에 얹힘"],
+          tobeTags: ["CloudNativePG", "RustFS(S3)로 WAL, 일일 백업"],
+          situation: "플랫폼 DB를 따로 떼어 백업하고 복구할 수 있어야 했습니다.",
+          cause: "",
+          actions: [
+            "DB를 CloudNativePG로 분리하고, 클러스터 안에 S3 호환 스토리지(RustFS)를 구축해 WAL과 일일 백업을 보내는 데이터 모듈을 작성했습니다. 사이트에 S3가 있으면 바깥으로 보낼 수도 있습니다.",
+            "기존 DB에서 옮겨 오는 이전 플레이북과 되돌리는 절차를 함께 만들었습니다.",
+          ],
+          result: "테스트 클러스터 이전 시험에서 쓰기가 89초 멈췄고, 팀 저장소에 반영했습니다.",
+        },
+        {
+          label: "출발지 IP 고정, 마스터 IP와 VIP 변경 절차",
+          asisTags: ["방화벽 허용 목록에 맞출 방법 없음", "IP 변경 절차 없음"],
+          tobeTags: ["Egress Gateway + kube-vip", "재설치 없이 IP 변경"],
+          situation: "클러스터 밖 방화벽이 출발지 IP 허용 목록을 요구하는 현장이 있었고, 운영 중에 마스터 IP나 대역이 바뀌는 경우도 있었습니다.",
+          cause: "",
+          actions: [
+            "Cilium Egress Gateway와 kube-vip로 클러스터 밖으로 나가는 트래픽의 출발지 IP를 고정하는 선택 기능을 작성했습니다.",
+            "단일 마스터 클러스터의 마스터 IP와 API 서버 VIP, Ingress VIP를 재설치 없이 바꾸는 절차서와 스크립트를 만들어 두 버전에서 리허설했습니다.",
+          ],
+          result: "게이트웨이 노드를 내렸을 때 약 20초 끊겼고, IP 변경은 API가 30초(대역이 바뀌면 44초) 끊겼습니다.",
+        },
+        {
+          label: "로그를 저장 단위(색인)부터 다시 보기 - 색인 거부 해결, 감사 로그 분리",
+          asisTags: ["일부 로그가 날마다 색인 거부", "누가 파드를 지웠는지 모름"],
+          tobeTags: ["Fluent Bit에서 필드 정리", "용도별 색인, 보존 기간 따로"],
+          situation: "로그는 쌓이고 있었지만 일부가 조용히 빠지고 있었고, 운영 중에 누가 언제 파드를 지웠는지 찾기 어려웠습니다.",
+          cause: "한 색인에 문자열 로그와 구조화 로그가 섞여, 그날 먼저 들어온 쪽으로 필드 형식이 굳고 다른 쪽은 거부됐습니다.",
+          actions: [
+            "Fluent Bit 단계에서 필드를 맞춰 양쪽 로그가 다 들어가게 고쳤습니다.",
+            "노드 비우기와 파드 삭제, 노드 변경이 감사 로그에 남게 하고, 용도별 색인으로 나눠 보존 기간을 따로 두었습니다.",
+          ],
+          result: "파드 삭제와 노드 변경을 OpenSearch에서 바로 찾을 수 있게 됐고, 이 로그를 노드 추가 중 워크로드가 함께 내려간 사례를 재현하는 데 썼습니다.",
+        },
+      ],
+    },
     {
       pkey: "nipa",
       title: "NIPA 위성 변화탐지 플랫폼 - 클러스터·메시징 인프라 고도화",
@@ -1178,10 +1265,10 @@ export const PROFILE_PLATFORM = {
 
   skills: [
     { category: "오케스트레이션·OS", items: ["Kubernetes 1.19~1.30", "Docker 19.03", "Docker Compose", "Rocky Linux", "Shell"] },
-    { category: "IaC·CI/CD", items: ["Terraform 1.15", "Ansible 2.21", "Jenkins 2.568", "ArgoCD 3.4", "Nexus 3.94", "Pulp 3.115"] },
-    { category: "관측성", items: ["OpenTelemetry", "Prometheus 3.13", "Grafana 13.1", "Loki 3.7", "Tempo 2.10", "Zabbix 6.4"] },
-    { category: "네트워킹·보안", items: ["Cilium 1.19", "kube-vip 0.8", "Nginx 1.26", "Envoy Gateway 1.8", "Keycloak 26.7", "OpenBao 2.6", "OpenVPN"] },
-    { category: "데이터·메시징", items: ["PostgreSQL 15~18", "Redis", "RabbitMQ 3.13"] },
+    { category: "IaC·CI/CD", items: ["Terraform 1.15", "Ansible 2.21", "Helm", "helmfile", "Jenkins 2.568", "ArgoCD 3.4", "Nexus 3.94", "Pulp 3.115"] },
+    { category: "관측성", items: ["OpenTelemetry", "Prometheus 3.13", "Grafana 13.1", "Loki 3.7", "Tempo 2.10", "OpenSearch", "Fluent Bit", "VictoriaMetrics", "Zabbix 6.4"] },
+    { category: "네트워킹·보안", items: ["Cilium 1.19", "kube-vip 0.8", "Multus", "Nginx 1.26", "Envoy Gateway 1.8", "Keycloak 26.7", "OpenBao 2.6", "OpenVPN"] },
+    { category: "데이터·메시징", items: ["PostgreSQL 15~18", "CloudNativePG", "RustFS (S3)", "Redis", "RabbitMQ 3.13"] },
     { category: "언어·프레임워크", items: ["Go 1.24", "Python 3.12", "FastAPI 0.115", "Java 17", "Spring Boot 3.1"] },
   ] as SkillGroup[],
 };

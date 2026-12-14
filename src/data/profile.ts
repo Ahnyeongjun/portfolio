@@ -47,11 +47,11 @@ export const profile = {
   introduction: [
     "안녕하세요. B2B 회사에서 주로 일하며 VM 기반 클라우드 구축부터 Kubernetes GPU 오퍼레이터 구성까지, 개발과 인프라를 함께 만들어 온 엔지니어입니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼 AIPub의 에어갭 설치기(Kubernetes·Helm·Ansible)를 맡고 있습니다. AIPub은 GPU 한 장을 물리적으로 나눠 여러 워크로드가 함께 쓰게 하는 동적 분할을 제공하는 플랫폼이고, 최근에는 삼성SDI·LG디스플레이·KT 등 대기업 환경의 설치·버전 업그레이드·노드 추가를 지원했습니다.",
     "성과는 숫자로 남기려고 합니다. Helm 차트를 의존 관계에 따라 병렬로 설치해 해당 단계를 336~358초에서 137~150초로 줄였고, DB 이전이나 게이트웨이 장애 때 서비스가 얼마나 끊기는지도 테스트 클러스터에서 재서 남깁니다. 그 전 5년은 한컴인스페이스에서 위성영상 AI 플랫폼의 온프레미스 인프라를 맡아, MSA 전환으로 재배포를 월 10건에서 1건으로 줄였습니다.",
-    "반복되는 작업은 자동화로 걷어내는 편입니다. Git·캘린더·HR을 넘나드는 사내 에이전트(FastMCP)를 직접 만들어 썼고, 지금은 LLM으로 Kubernetes 장애 원인을 분석하는 사내 도구 AI Helper가 설치본의 모니터링 알림과 이어지는 부분도 살펴보고 있습니다. 관리형 서비스 뒤에 숨지 않고 클러스터를 바닥부터 이해하고 다루는 일이 제가 가장 잘하고 좋아하는 일입니다.",
+    "반복되는 작업은 자동화로 걷어냅니다. Git, 캘린더, HR 시스템을 넘나드는 사내 에이전트(FastMCP)를 직접 만들어 팀이 함께 썼고, 설치기에서도 사람이 기억에 의존하던 확인 절차를 사전 점검과 설치 기록으로 옮겼습니다. 관리형 서비스 뒤에 숨지 않고 클러스터를 바닥부터 이해하고 다루는 일이 제가 가장 잘하고 좋아하는 일입니다.",
   ],
   introductionEn: [
     "Hi - I've mostly worked at B2B companies, building both software and infrastructure, from VM-based clouds to GPU operator setups on Kubernetes. I'm now at TEN, working on the air-gapped installer (Kubernetes, Helm, Ansible) of AIPub, an AI platform for GPU clusters that dynamically partitions a single GPU at the hardware level so several workloads can share it. Recently I supported installs, version upgrades, and node additions for large enterprises such as Samsung SDI, LG Display, and KT.",
     "I try to leave results as numbers. Installing Helm charts in parallel by dependency cut that stage from 336-358s to 137-150s, and I also measure on a test cluster how long service is interrupted during a DB migration or a gateway failure. Before that I spent five years at Hancom InSpace on the on-premises infrastructure of satellite-imagery AI platforms, where an MSA migration cut monthly redeployments from 10 to 1.",
-    "I tend to automate away repetitive work. I built an in-house agent (FastMCP) spanning Git, calendars, and HR systems, and I'm now also looking at how AI Helper, an internal tool that uses an LLM to analyze Kubernetes failures, connects to the install's monitoring alerts. Understanding and operating a cluster from the ground up, instead of hiding behind managed services, is what I do best and enjoy most.",
+    "I automate away repetitive work. I built an in-house agent (FastMCP) spanning Git, calendars, and HR systems that the whole team used, and in the installer I moved checks that relied on people's memory into pre-flight checks and an install record. Understanding and operating a cluster from the ground up, instead of hiding behind managed services, is what I do best and enjoy most.",
   ],
 } as const;

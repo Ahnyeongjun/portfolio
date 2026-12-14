@@ -1,6 +1,6 @@
 import React from 'react';
 
-function Highlight({ children }: { children: React.ReactNode }) {
+export function Highlight({ children }: { children: React.ReactNode }) {
   return (
     <span className="px-1.5 py-0.5 bg-primary/10 text-primary rounded text-sm font-medium">
       {children}
@@ -8,7 +8,7 @@ function Highlight({ children }: { children: React.ReactNode }) {
   );
 }
 
-function FlowNode({ children, highlight, sub }: { children: React.ReactNode; highlight?: boolean; sub?: string }) {
+export function FlowNode({ children, highlight, sub }: { children: React.ReactNode; highlight?: boolean; sub?: string }) {
   return (
     <div className={`px-3 py-1.5 rounded-md border text-xs font-medium text-center flex-1 ${highlight
       ? "bg-primary/10 border-primary/30 text-primary"
@@ -20,7 +20,7 @@ function FlowNode({ children, highlight, sub }: { children: React.ReactNode; hig
   );
 }
 
-function AccordionSection({
+export function AccordionSection({
   title,
   hint,
   module: moduleName,
@@ -59,7 +59,7 @@ function AccordionSection({
   );
 }
 
-function Arrow({ children = '↓' }: { children?: React.ReactNode }) {
+export function Arrow({ children = '↓' }: { children?: React.ReactNode }) {
   return <div className="flex justify-center text-muted-foreground text-xs">{children}</div>;
 }
 

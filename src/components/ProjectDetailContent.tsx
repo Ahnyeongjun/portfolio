@@ -20,6 +20,7 @@ import { InsopsRetrospective } from "@/components/retrospectives/InsopsRetrospec
 import { MlOrchestratorRetrospective } from "@/components/retrospectives/MlOrchestratorRetrospective";
 import { RosDetectionRetrospective } from "@/components/retrospectives/RosDetectionRetrospective";
 import { AipubInstallerRetrospective } from "@/components/retrospectives/AipubInstallerRetrospective";
+import { AipubInstallerRetrospectiveEn } from "@/components/retrospectives/AipubInstallerRetrospectiveEn";
 import type { Project } from "@/lib/projects";
 
 const RETROSPECTIVE_IDS = [
@@ -186,7 +187,7 @@ export function ProjectDetailContent({ project }: Props) {
             )}
 
             {/* Retrospective */}
-            {project.id === "aipub-installer" && <AipubInstallerRetrospective description={longDescription} />}
+            {project.id === "aipub-installer" && (lang === 'en' ? <AipubInstallerRetrospectiveEn description={longDescription} /> : <AipubInstallerRetrospective description={longDescription} />)}
             {project.id === "kari-satellite" && <KariSatelliteRetrospective description={longDescription} />}
             {project.id === "nipa-satellite" && <NipaSatelliteRetrospective description={longDescription} />}
             {project.id === "momentier" && <MomentierRetrospective />}

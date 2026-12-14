@@ -268,7 +268,7 @@ export function ResumeDocument({
 
   // Pure re-ordering (no text changes) for "02. 프로젝트" and "03. 기술 스택".
   const hideProjects = activeOverride?.hideProjects;
-  const projectsVisible = P.projects.filter((pr) => !hideProjects?.includes(pr.pkey ?? pr.title));
+  const projectsVisible = P.projects.filter((pr) => !("resumeHide" in pr && pr.resumeHide) && !hideProjects?.includes(pr.pkey ?? pr.title));
   const projectsOrdered = reorderBy(projectsVisible, activeOverride?.projectOrder, (pr) => pr.pkey ?? pr.title);
   const extraProjectsBlock = activeOverride?.extraProjects?.map((pr, i) => (
     <div key={`extra-${i}`} className="proj">
