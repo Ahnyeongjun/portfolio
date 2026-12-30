@@ -15,7 +15,7 @@ export const profile = {
   positionEn: 'Infrastructure Engineer',
   /** 현재 회사에서 하는 일 - 공개 가능한 수준으로만 (사내 IP·저장소·고객 정보 없이) */
   currentWork: [
-    "GPU 클러스터용 AI 플랫폼 AIPub의 에어갭 설치기(Kubernetes, Helm, Ansible) 개선 담당",
+    "GPU 클러스터용 AI 플랫폼 AIPub의 폐쇄망 구축·운영 인프라 담당(Kubernetes, Helm, Ansible 기반 설치기)",
     "Helm 차트를 하나씩 설치하던 단계를 의존 관계에 따라 병렬로 설치하도록 바꿈. 자체 DAG 러너와 helmfile 두 방식을 구현해 비교했고, 테스트 클러스터에서 336~358초가 137~150초로 줄어듦",
     "설치와 업그레이드를 되짚을 수 있게 함. 패키징 때 빠진 이미지를 검사하고, 설치한 버전을 클러스터에 기록해 설치 TUI의 사전 점검에 쓰며, 릴리스는 태그에서만 패키징(Jenkins 빌드). 업그레이드 때 DB를 바꾸지 않고 스키마만 확인하는 모드도 추가",
     "플랫폼 DB를 CloudNativePG로 분리하고, 클러스터 안 S3 호환 스토리지(RustFS)나 고객사 S3로 백업하고 그 백업에서 복원하는 데이터 모듈 작성. 이전 시험에서 쓰기가 89초 멈춤",
@@ -27,7 +27,7 @@ export const profile = {
     "설치를 Kubernetes 오퍼레이터(Go, controller-runtime)로 돌리는 시제품을 만들어 설치·드리프트 복구·업그레이드를 시험하고, Flux와 Argo CD를 함께 쓰는 구성을 비교함(연구)",
   ],
   currentWorkEn: [
-    "Improving the air-gapped installer (Kubernetes, Helm, Ansible) of AIPub, an AI platform for GPU clusters",
+    "Responsible for the infrastructure that deploys and runs AIPub, an AI platform for GPU clusters, on air-gapped customer sites (installer built on Kubernetes, Helm, Ansible)",
     "Changed one-by-one Helm chart installs to parallel installs that follow chart dependencies. Built and compared two approaches, a custom DAG runner and helmfile; on a test cluster the stage went from 336-358s to 137-150s",
     "Made installs and upgrades traceable: the packager checks for missing images, the installer records installed versions in the cluster for the install TUI's pre-flight checks, and releases are packaged only from their tag (built by Jenkins). Added a mode that only verifies the DB schema on upgrade without changing the DB",
     "Wrote a data module that moves the platform DB to CloudNativePG, backs it up to an in-cluster S3-compatible store (RustFS) or the customer's S3, and restores from that backup. Writes paused for 89s in the migration test",
@@ -51,12 +51,12 @@ export const profile = {
   headingLine1En: 'I find recurring problems',
   headingHighlightEn: 'and turn them into systems',
   introduction: [
-    "안녕하세요. B2B 회사에서 주로 일하며 VM 기반 클라우드 구축부터 Kubernetes GPU 오퍼레이터 구성까지, 개발과 인프라를 함께 만들어 온 엔지니어입니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼 AIPub의 에어갭 설치기(Kubernetes·Helm·Ansible)를 맡고 있습니다. AIPub은 GPU 한 장을 물리적으로 나눠 여러 워크로드가 함께 쓰게 하는 동적 분할을 제공하는 플랫폼이고, 최근에는 삼성SDI·LG디스플레이·KT 등 대기업 환경의 설치·버전 업그레이드·노드 추가를 지원했습니다.",
+    "안녕하세요. B2B 회사에서 주로 일하며 VM 기반 클라우드 구축부터 Kubernetes GPU 오퍼레이터 구성까지, 개발과 인프라를 함께 만들어 온 엔지니어입니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼 AIPub을 고객사 폐쇄망에 구축·운영하는 인프라(설치·업그레이드·네트워크, Kubernetes·Helm·Ansible)를 맡고 있습니다. AIPub은 GPU 한 장을 물리적으로 나눠 여러 워크로드가 함께 쓰게 하는 동적 분할을 제공하는 플랫폼이고, 최근에는 삼성SDI·LG디스플레이·KT 등 대기업 환경의 설치·버전 업그레이드·노드 추가를 지원했습니다.",
     "성과는 숫자로 남기려고 합니다. Helm 차트를 의존 관계에 따라 병렬로 설치해 해당 단계를 336~358초에서 137~150초로 줄였고, DB 이전이나 게이트웨이 장애 때 서비스가 얼마나 끊기는지도 테스트 클러스터에서 재서 남깁니다. 그 전 5년은 한컴인스페이스에서 위성영상 AI 플랫폼의 온프레미스 인프라를 맡아, MSA 전환으로 재배포를 월 10건에서 1건으로 줄였습니다.",
     "반복되는 작업은 자동화로 걷어냅니다. Git, 캘린더, HR 시스템을 넘나드는 사내 에이전트(FastMCP)를 직접 만들어 팀이 함께 썼고, 설치기에서도 사람이 기억에 의존하던 확인 절차를 사전 점검과 설치 기록으로 옮겼습니다. 관리형 서비스 뒤에 숨지 않고 클러스터를 바닥부터 이해하고 다루는 일이 제가 가장 잘하고 좋아하는 일입니다.",
   ],
   introductionEn: [
-    "Hi - I've mostly worked at B2B companies, building both software and infrastructure, from VM-based clouds to GPU operator setups on Kubernetes. I'm now at TEN, working on the air-gapped installer (Kubernetes, Helm, Ansible) of AIPub, an AI platform for GPU clusters that dynamically partitions a single GPU at the hardware level so several workloads can share it. Recently I supported installs, version upgrades, and node additions for large enterprises such as Samsung SDI, LG Display, and KT.",
+    "Hi - I've mostly worked at B2B companies, building both software and infrastructure, from VM-based clouds to GPU operator setups on Kubernetes. I'm now at TEN, responsible for the infrastructure (install, upgrade, networking on Kubernetes, Helm, Ansible) that deploys and runs AIPub, an AI platform for GPU clusters, on air-gapped customer sites that dynamically partitions a single GPU at the hardware level so several workloads can share it. Recently I supported installs, version upgrades, and node additions for large enterprises such as Samsung SDI, LG Display, and KT.",
     "I try to leave results as numbers. Installing Helm charts in parallel by dependency cut that stage from 336-358s to 137-150s, and I also measure on a test cluster how long service is interrupted during a DB migration or a gateway failure. Before that I spent five years at Hancom InSpace on the on-premises infrastructure of satellite-imagery AI platforms, where an MSA migration cut monthly redeployments from 10 to 1.",
     "I automate away repetitive work. I built an in-house agent (FastMCP) spanning Git, calendars, and HR systems that the whole team used, and in the installer I moved checks that relied on people's memory into pre-flight checks and an install record. Understanding and operating a cluster from the ground up, instead of hiding behind managed services, is what I do best and enjoy most.",
   ],
