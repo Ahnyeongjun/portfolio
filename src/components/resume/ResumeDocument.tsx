@@ -670,9 +670,15 @@ export function ResumeDocument({
                 <div className="career-period">{P.currentCareer.period}</div>
               </div>
               <div className="career-groups">
-                <ul className="cg-items">
-                  {P.currentCareer.items.map((t, i) => <li key={i} className="cg-item">{t}</li>)}
-                </ul>
+                <p className="cg-item" style={{ listStyle: "none", marginBottom: 2 }}>{P.currentCareer.intro}</p>
+                {P.currentCareer.groups.map((g, i) => (
+                  <div key={i} className="career-group">
+                    <div className="cg-top"><span className="cg-title">{g.title}</span></div>
+                    <ul className="cg-items">
+                      {g.items.map((t, j) => <li key={j} className="cg-item">{t}</li>)}
+                    </ul>
+                  </div>
+                ))}
               </div>
               <div className="career-head" style={{ marginTop: 18 }}>
                 <div><div className="career-co">{P.career.company}</div><div className="career-pos">{P.career.position}</div></div>

@@ -33,11 +33,11 @@
   },
   "about": {
     "kicker": "About",
-    "heading": "Not just shipping features —\ndigging into infrastructure",
+    "heading": "Deployment and operations,\nas code and pipelines",
     "factNow": "Now",
     "factRole": "Role",
     "factBase": "Base",
-    "roleSub": "Infra-focused · Kubernetes · Automation",
+    "roleSub": "DevOps · Kubernetes · GitOps",
     "periodSub": "Nov 2026 ~ present · 5 yrs total"
   },
   "skills": {

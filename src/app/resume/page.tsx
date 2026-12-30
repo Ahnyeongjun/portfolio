@@ -4,7 +4,7 @@ import { COMPANY_OVERRIDES } from "@/data/resumeOverrides";
 
 export const metadata: Metadata = {
   title: "이력서",
-  description: "안영준 이력서 - Software & Infrastructure Engineer",
+  description: "안영준 이력서 - DevOps & Infrastructure Engineer",
   alternates: {
     canonical: "https://www.ahnyoungjun.site/resume",
   },

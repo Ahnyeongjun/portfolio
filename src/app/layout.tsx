@@ -21,7 +21,7 @@ const BASE_URL = "https://www.ahnyoungjun.site";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "안영준 | Software & Infrastructure Engineer",
+    default: "안영준 | DevOps & Infrastructure Engineer",
     template: "%s | 안영준",
   },
   description:
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     url: BASE_URL,
     siteName: "안영준 포트폴리오",
-    title: "안영준 | Software & Infrastructure Engineer",
+    title: "안영준 | DevOps & Infrastructure Engineer",
     description:
       "반복되는 문제를 찾아 시스템으로 바꾸고, 모든 변화를 수치로 증명해 온 엔지니어 안영준입니다.",
     images: [
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "안영준 | Software & Infrastructure Engineer",
+    title: "안영준 | DevOps & Infrastructure Engineer",
     description:
       "반복되는 문제를 찾아 시스템으로 바꾸고, 모든 변화를 수치로 증명해 온 엔지니어 안영준입니다.",
     images: ["/opengraph-image"],

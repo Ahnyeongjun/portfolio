@@ -65,19 +65,50 @@ export interface SkillGroup {
 /** 현재 회사 - 이력서·포폴 PDF 공통. 공개 가능한 수준으로만 (사내 IP·저장소·고객 정보 없이) */
 export const TEN_CAREER = {
   company: "텐(TEN)",
-  position: "인프라 엔지니어",
+  position: "DevOps · 인프라 엔지니어",
   period: "2026.11. ~ 재직 중",
-  items: [
-    "GPU 클러스터용 AI 플랫폼 AIPub의 폐쇄망 구축·운영 인프라 담당. 설치기(Kubernetes, Helm, Ansible), 게이트웨이 네트워크(Cilium Gateway API), 설치 오퍼레이터(Flux, Argo CD)를 함께 고치고 있음",
-    "Helm 차트를 하나씩 설치하던 단계를 의존 관계에 따라 병렬로 설치하도록 바꿈. Airflow를 쓰던 경험에서 가져온 DAG 방식의 자체 러너와 helmfile 두 방식을 구현해 비교했고, 테스트 클러스터에서 336~358초가 137~150초로 줄어듦",
-    "설치와 업그레이드를 되짚을 수 있게 함. 패키징 때 빠진 이미지를 검사하고, 설치한 버전을 클러스터에 기록해 설치 TUI의 사전 점검에 쓰며, 릴리스는 태그에서만 패키징(Jenkins 빌드). 업그레이드 때 DB를 바꾸지 않고 스키마만 확인하는 모드도 추가",
-    "플랫폼 DB를 CloudNativePG로 분리하고, 클러스터 안 S3 호환 스토리지(RustFS)나 고객사 S3로 백업하고 그 백업에서 복원하는 데이터 모듈 작성. 이전 시험에서 쓰기가 89초 멈춤",
-    "HTTPS 진입점을 Ingress에서 Cilium Gateway API로 옮기는 선택 기능과 절차를 만들고, 비표준 포트를 쓰는 사이트에서도 사용자 IP가 남게 함. 테스트 클러스터에서 켜고 끌 때 끊김 3초 이내. 게이트웨이 노드 장애 시험에서 찾은 문제(넘기는 중 노드 장애, 멈춘 helm 릴리스, VIP 재알림 등)도 고쳐 반영",
-    "그 밖의 네트워크 기능과 절차. 출발지 IP 고정(Cilium Egress Gateway, kube-vip, 노드 장애 때 약 20초 끊김), 재설치 없이 마스터 IP와 VIP를 바꾸는 절차, InfiniBand 오퍼레이터 설치 검증",
-    "부하 시험으로 구성요소 자원값을 다시 잡음. k6로 사용자 조회(최대 300명)와 초당 요청 목표를 단계별로 올리는 시나리오를 만들고, 로그 발생기(초당 1.5만 줄)·Job 실행·추론(초당 1,200건)·감사 이벤트 부하를 함께 걸어 컴포넌트마다 최대 사용량을 잼. 요청만 크고 거의 안 쓰던 모니터링·컨트롤러는 낮추고, 한도에 부딪힌 OpenSearch·Fluent Bit·게이트웨이는 올려, 6.1 기준 단일 노드 기본 요청이 메모리 32.4→25.8GiB, CPU 16.7→12.0코어로 줄어듦",
-    "이전 메이저 버전에서 백업·재설치·복원 순서로 옮기는 이관 도구 작성. 설치기와 공개 저장소 k8s-installer에 노드 점검 전 시계 동기화, 깨진 OS 패키지 감지, 이미지 받기가 멈췄을 때의 제한 시간을 넣음",
-    "설치를 Kubernetes 오퍼레이터(Go, controller-runtime)로 돌리고, 원하는 상태는 Flux나 Argo CD가 git에서 가져오게 하는 구성을 만듦. 테스트 클러스터에서 설치·드리프트 복구·업그레이드를 시험했고, 업그레이드 전에 helm 밖에서 바뀐 필드를 찾아 멈추는 점검을 설치기에 넣음",
-  ],
+  intro: "GPU 클러스터용 AI 플랫폼 AIPub을 폐쇄망 온프레미스에 설치·업그레이드·운영하는 DevOps 담당. 설치 파이프라인(Kubernetes, Helm, Ansible, Jenkins), 게이트웨이 네트워크(Cilium Gateway API), 설치 오퍼레이터(Go, Flux, Argo CD)를 맡음",
+  groups: [
+    {
+      title: "설치·릴리스 파이프라인",
+      items: [
+        "Helm 차트를 하나씩 설치하던 단계를 의존 관계에 따라 병렬로 설치하도록 바꿈. Airflow를 쓰던 경험에서 가져온 DAG 방식의 자체 러너와 helmfile 두 방식을 구현해 비교했고, 테스트 클러스터에서 336~358초가 137~150초로 줄어듦",
+        "릴리스를 재현할 수 있게 함. 릴리스는 git 태그에서만 패키징(Jenkins)하고, 패키징 때 빠진 이미지를 검사하며, 설치한 버전을 클러스터에 기록해 다음 설치·업그레이드의 사전 점검에 씀. 업그레이드 때 DB를 바꾸지 않고 스키마만 확인하는 모드 추가",
+        "이전 메이저 버전에서 백업·재설치·복원 순서로 옮기는 이관 도구와 시험 스크립트 작성. 설치기와 공개 저장소 k8s-installer에 노드 점검 전 시계 동기화, 깨진 OS 패키지 감지, 이미지 받기가 멈췄을 때의 제한 시간을 넣음",
+      ],
+    },
+    {
+      title: "GitOps·오퍼레이터",
+      items: [
+        "설치를 Kubernetes 오퍼레이터(Go, controller-runtime)로 돌리고, 원하는 상태는 Flux나 Argo CD가 git에서 가져오게 하는 구성을 만듦. 테스트 클러스터에서 설치·드리프트 복구·값 변경·업그레이드·삭제를 시험",
+        "업그레이드 전에 helm이 아닌 주체(kubectl, 다른 컨트롤러)가 바꾼 필드를 찾아 멈추는 점검을 설치기에 넣어, 손으로 고친 값이 업그레이드에 조용히 덮이지 않게 함",
+      ],
+    },
+    {
+      title: "플랫폼 컨트롤러·GPU 스케줄링",
+      items: [
+        "GPU 스케줄링 구조를 이해하고 설치 쪽을 맞춤. 기본 kube-scheduler 대신 갱 스케줄링을 하는 자체 GPU 스케줄러와 노드별 GPU 분할 CRD로 동작하며, GPU마다 통째 할당·MIG(하드웨어 분할, 바꿀 때 노드 재부팅)·Block(MPS와 CUDA 호출 가로채기로 메모리·연산 비율 제한)·Dynamic(MPS와 TPC 공간 분할) 중 하나를 고르는 구조",
+        "설치기에서 GPU 쪽을 고침. 노드별 GPU 수를 스케줄러 값으로 넣는 옵션, 라이선스 키의 노드 이름을 실제 노드와 대조하는 점검, 노드를 추가할 때 기존 노드의 GPU 분할 설정을 보존하고 대상 노드만 다시 탐색하게 함",
+        "프로젝트와 멤버 권한을 자체 CRD로 조정하는 project-controller를 이해하고 설치기와 맞춤. 네트워크 오퍼레이터를 나중에 켤 때 멤버용 Role이 빠지는 문제를 찾아 설치기가 다시 맞추게 했고, CNI·kube-proxy·MetalLB 같은 시스템 네임스페이스를 조정 대상에서 빼야 하는 이유를 정리",
+      ],
+    },
+    {
+      title: "네트워크",
+      items: [
+        "HTTPS 진입점을 Ingress에서 Cilium Gateway API로 옮기는 선택 기능과 절차를 만들고, 비표준 포트를 쓰는 사이트에서도 사용자 IP가 남게 함. 켜고 끌 때 끊김 3초 이내. 게이트웨이 노드 장애 시험에서 찾은 문제(넘기는 중 노드 장애, 멈춘 helm 릴리스, VIP 재알림)도 고쳐 반영",
+        "출발지 IP 고정(Cilium Egress Gateway, kube-vip, 노드 장애 때 약 20초 끊김), 재설치 없이 마스터 IP와 VIP를 바꾸는 절차, InfiniBand 오퍼레이터 설치 검증",
+      ],
+    },
+    {
+      title: "용량 산정·데이터",
+      items: [
+        "부하 시험으로 구성요소 자원값을 다시 잡음. k6로 사용자 조회(최대 300명)와 초당 요청 목표를 단계별로 올리는 시나리오를 만들고, 로그 발생기(초당 1.5만 줄)·Job 실행·추론(초당 1,200건)·감사 이벤트 부하를 함께 걸어 컴포넌트마다 최대 사용량을 잼. 거의 안 쓰던 모니터링·컨트롤러 요청은 낮추고 한도에 부딪힌 OpenSearch·Fluent Bit·게이트웨이는 올려, 단일 노드 기본 요청이 메모리 32.4→25.8GiB, CPU 16.7→12.0코어로 줄어듦",
+        "플랫폼 DB를 CloudNativePG로 분리하고, 클러스터 안 S3 호환 스토리지(RustFS)나 외부 S3로 백업하고 그 백업에서 복원하는 데이터 모듈 작성. 이전 시험에서 쓰기 정지 89초",
+      ],
+    },
+  ] as { title: string; items: string[] }[],
+  /** 그룹을 펼친 목록 - 그룹을 모르는 화면용 */
+  get items(): string[] { return [this.intro, ...this.groups.flatMap((g) => g.items)]; },
 };
 
 export const PROFILE = {
@@ -698,7 +729,7 @@ export const PROFILE = {
 // copy of the backend resume. Source: temp/platform_engineer_resume.md.
 export const PROFILE_PLATFORM = {
   name: PROFILE.name,
-  role: "인프라 엔지니어",
+  role: "DevOps · 인프라 엔지니어",
   email: PROFILE.email,
   github: PROFILE.github,
   githubUrl: PROFILE.githubUrl,
@@ -708,28 +739,28 @@ export const PROFILE_PLATFORM = {
   military: PROFILE.military,
   photo: PROFILE.photo,
 
-  tagline: "단일 서버에서 운영되던 시스템을 Kubernetes 기반 온프레미스 클러스터 환경으로 확장하고, 완전한 에어갭 환경에서도 안정적인 운영 체계를 구축해온 인프라 엔지니어입니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼을 고객사 폐쇄망에 구축·운영하는 인프라를 맡아, 설치기와 게이트웨이 네트워크, Flux·Argo CD와 함께 도는 설치 오퍼레이터를 고치고 있습니다.",
+  tagline: "배포와 운영을 코드와 파이프라인으로 바꾸는 DevOps·인프라 엔지니어입니다. 폐쇄망 온프레미스에서 Kubernetes 클러스터를 처음부터 세우고, 손으로 하던 구축·배포를 Ansible·Helm·GitOps로 옮기고, 부하 시험과 관측으로 운영값을 정해 왔습니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼의 설치·업그레이드 파이프라인, 게이트웨이 네트워크, Flux·Argo CD와 함께 도는 설치 오퍼레이터를 맡고 있습니다.",
   summary: [
     {
-      head: "서비스가 커지는 만큼 인프라도 함께 만들어온 경험",
-      body: "수동 배포를 자동화하고 컨테이너로 표준화해 어디서든 동일하게 실행되도록 만들었습니다. 서버가 늘면서 수동 관리에 드는 시간과 자원이 불필요하게 늘어나 쿠버네티스를 도입했고, 손으로 반복하던 구축 절차는 셸 스크립트로, 다시 Ansible로 옮기며 버전 관리되는 코드로 만들었습니다. 덕분에 KARI·국가보안기관·NIPA처럼 제약이 다른 기관마다 처음부터 만드는 대신, 검증된 구조를 조정해 배포할 수 있었습니다. 서비스가 여러 개로 쪼개진 뒤에는 서비스 사이에서 유실되던 데이터를 큐로, 흩어진 시크릿을 중앙화로 정리했습니다.",
+      head: "배포를 코드와 파이프라인으로 만듭니다",
+      body: "손으로 하던 클러스터 구축을 셸 스크립트로, 다시 Ansible 플레이북으로 옮겨 1~2일 걸리던 구축을 2~3시간으로 줄였고, 명령형 Jenkins 배포는 Argo Workflows CI와 ArgoCD GitOps로 나눠 운영 상태와 git이 어긋나는 것을 추적할 수 있게 했습니다. 지금은 Helm 설치를 의존 관계에 따라 병렬로 돌리고(336~358초 → 137~150초), 릴리스를 git 태그에서만 패키징하며, 설치를 오퍼레이터로 돌려 Flux·Argo CD가 원하는 상태를 git에서 가져오게 하고 있습니다.",
     },
     {
-      head: "반복되는 작업은 자동화로 걷어냅니다",
-      body: "CRUD 보일러플레이트를 자동 생성 도구로, 작업 이력 정리·업무 보고를 팀 전체가 쓰는 에이전트로 없앴고, ML 실험에서는 GPU 상태와 학습 결과를 시각화하고 데이터셋 정리를 LLM으로 자동화하는 도구를 만들었습니다. 최근에는 CLAUDE.md와 Jira·Bitbucket을 연동해 개발 워크플로우 전체를 자동화했습니다. 백엔드·프론트엔드·AI를 직접 개발해본 경험이, 각 자리에서 무엇이 반복되는지 알아보는 눈이 됐습니다.",
+      head: "운영값은 측정해서 정합니다",
+      body: "배포 뒤에야 드러나던 결함은 k6 부하 시험과 유닛 테스트를 CI에 넣어 배포 전에 잡았고(배포 후 에러율 11.22% → 0%), 흩어진 로그·트레이스는 OpenTelemetry·Prometheus·Tempo·Grafana로 모아 원인 분석을 4시간에서 20분으로 줄였습니다. 지금은 사용자 조회·로그·추론·감사 부하를 함께 거는 시험으로 컴포넌트마다 최대 사용량을 재서, 단일 노드 기본 메모리 요청을 32.4GiB에서 25.8GiB로 낮췄습니다.",
     },
     {
-      head: "장애의 근본 원인을 끝까지 추적해 해결합니다",
-      body: "에어갭 환경이라 장애가 사용자 신고 후에야 드러나던 구조에 Zabbix 관측을 직접 도입해 사전 감지 체계를 갖췄습니다. 디스크 부족 표면 에러를 컨테이너→마운트→디바이스→펌웨어까지 추적해 NVMe 펌웨어 이관 로직 누락을 찾아냈고, Debezium replication slot이 반복 파손되자 자가치유 복구 로직을 우선 붙여봤지만 에어갭 환경에 필요한 세밀한 안전을 담보하기엔 부족해 Outbox 아키텍처로 근본 전환했습니다. 표면 증상에서 멈추지 않고 원인을 끝까지 따라가는 편입니다.",
+      head: "폐쇄망에서도 멈추지 않게 운영합니다",
+      body: "인터넷과 매체 반입이 막힌 에어갭 클러스터를 노드별 롤링 배포로 서비스 영향 없이 갱신했고, control-plane을 3노드 HA로 바꿔 단일 장애점을 없앴습니다. 진입점을 Ingress에서 Gateway API로 옮길 때는 노드 장애까지 시험해 끊김을 3초 안으로 묶었고, 업그레이드가 손으로 고친 값을 덮지 않도록 helm 밖에서 바뀐 필드를 미리 찾게 했습니다. 디스크 부족 에러를 펌웨어까지 따라가 NVMe 이관 누락을 찾은 것처럼, 표면 증상에서 멈추지 않고 원인을 끝까지 따라갑니다.",
     },
   ],
 
   highlights: [
     { v: "336~358초 → 137~150초", l: "Helm 병렬 설치 · 텐(TEN)" },
+    { v: "32.4 → 25.8GiB", l: "부하 시험 기반 단일 노드 메모리 요청 · 텐(TEN)" },
     { v: "1~2일 → 2~3시간", l: "클러스터 프로비저닝 자동화 · 사내 공통" },
-    { v: "11.22% → 0%", l: "배포 후 에러율(50VU 기준) · KARI" },
-    { v: "4시간 → 20분", l: "최난도 장애 원인분석 단축 · NIPA" },
-    { v: "이벤트 유실 0건", l: "Outbox 라이브러리 직접 개발 · KARI" },
+    { v: "11.22% → 0%", l: "CI 부하 시험 도입 후 배포 에러율 · KARI" },
+    { v: "4시간 → 20분", l: "관측 통합 후 장애 원인분석 · NIPA" },
   ],
 
   currentCareer: TEN_CAREER,
@@ -738,65 +769,42 @@ export const PROFILE_PLATFORM = {
     company: "한컴인스페이스",
     position: "연구원 · 인프라 엔지니어링",
     period: "2021.07. ~ 2026.10. (5년 4개월)",
-    overview: "국가기관 대상 위성영상 AI 처리 플랫폼의 인프라 설계·구축·운영을 전담해왔습니다. 관리형 K8s가 없는 온프레미스 환경에서 kubeadm 클러스터 부트스트랩부터 노드 자원 분배·GPU 분할과 스케줄링·비동기 파이프라인·모니터링까지 인프라 전 영역을 직접 설계·구축·운영했고, 최근에는 MSA 전환에 맞춰 팀원과 함께 Cilium 기반 네트워킹·control-plane HA·ArgoCD GitOps로 인프라 영역을 계속 확장하고 있습니다.",
-    metrics: ["kubeadm 베어메탈 클러스터 구축", "GPU 분할로 4장에서 70파드 병렬 추론", "control-plane HA로 SPOF 제거", "에어갭 환경 롤링 배포 운영", "이벤트 유실 0건"],
+    overview: "국가기관 위성영상 AI 플랫폼의 온프레미스·에어갭 인프라와 배포 체계를 설계·구축·운영했습니다.",
+    metrics: ["Ansible 프로비저닝 1~2일 → 2~3시간", "Argo Workflows + ArgoCD GitOps", "CI 부하 시험으로 배포 에러율 0%", "control-plane HA로 SPOF 제거", "GPU 분할로 4장에서 70파드 병렬 추론"],
     groups: [
       {
-        title: "클러스터 구축·운영",
+        title: "CI/CD·GitOps",
         items: [
-          { text: "클러스터 프로비저닝 셸 스크립트화(수동 구축 1~2일 → 2~3시간) 후 Ansible 플레이북으로 전환 - 신규 노드 추가 시 pod·서비스 세팅 자동화, 수동 설정 편차 제거", proj: "insops", coveredByBlock: true },
-          { text: "인터넷이 차단된 에어갭 환경에서 5대 서버 규모 클러스터를 롤링 업데이트 방식으로 서비스 영향 없이 운영", proj: "insops" },
-          { text: "K8s 인증서 만료 대응 자동화 - 연 1회 현장 방문 작업 제거" },
+          { text: "Jenkins 명령형 배포를 Argo Workflows/Events CI + ArgoCD GitOps로 분리 - 운영 상태와 배포 스크립트가 어긋나던 드리프트를 추적할 수 있게 함", proj: "nipa", coveredByBlock: true },
+          { text: "k6 부하 시험과 유닛 테스트를 CI에 넣어 배포 뒤에야 드러나던 결함을 배포 전에 검출 - 배포 후 에러율 11.22% → 0%", proj: "kari", coveredByBlock: true },
         ],
       },
       {
-        title: "GPU 분할·스케줄링",
+        title: "IaC·클러스터 구축·운영",
         items: [
-          { text: "MIG를 지원하지 않는 GPU라 Aliyun GPUShare로 GPU를 메모리 단위(aliyun.com/gpu-mem)로 나눠 여러 파드에 배치 - 1파드=1GPU로 대부분 놀던 GPU 4장에서 최대 70개 파드 병렬 추론, 일 처리량 200건→3,000건", proj: "kari", coveredByBlock: true },
-          { text: "K8s 기본 스케줄러가 노드의 실제 메모리 사용률을 보지 않아 AI 워크로드가 한 노드에 몰려 OOM이 나던 문제를 SaltStack Minion으로 노드 메모리를 실시간 점검해 50% 미만 노드에만 배치하는 자원 인지형 배치로 해결", proj: "kari", coveredByBlock: true },
-          { text: "GPU 점유를 인식하는 학습 큐 스케줄러를 직접 개발 - 이미 쓰는 GPU는 기다리고, 손으로 띄운 학습과 겹치지 않게 피하며, 러너가 죽어도 학습은 살아남게 격리해 126개 실험을 무인 순차 실행", proj: "kari", coveredByBlock: true },
-        ],
-      },
-      {
-        title: "CI/CD·배포",
-        items: [
-          { text: "실제 운영 상태와 배포 스크립트 간 차이로 추적이 어려웠던 Jenkins 명령형 배포를 Argo Workflows/Events CI + ArgoCD GitOps로 분리 - 배포 드리프트 추적성 확보", proj: "nipa", coveredByBlock: true },
-          { text: "배포 후에만 드러나던 부하·트랜잭션 결함을 k6 부하테스트·유닛테스트의 CI 편입으로 배포 전 검출 - 에러율 11.22% → 0%", proj: "kari", coveredByBlock: true },
+          { text: "kubeadm 베어메탈 클러스터 구축과 프로비저닝을 셸 스크립트에서 Ansible 플레이북으로 옮김 - 수동 1~2일 → 2~3시간, 노드마다 다르던 설정 편차 제거", proj: "insops", coveredByBlock: true },
+          { text: "인터넷과 매체 반입이 막힌 에어갭 5대 클러스터를 노드별 롤링 배포로 서비스 영향 없이 갱신, 인증서 만료 대응 자동화", proj: "insops", coveredByBlock: true },
         ],
       },
       {
         title: "관측성·장애 대응",
         items: [
-          { text: "MSA 전환 이후 분산된 서비스의 로그·트레이스를 통합하기 위해 OTel 기반 관측 환경(Prometheus·Tempo·Grafana)을 신규 구축 - 가장 오래 걸리던 사례에서 장애 원인 분석 4시간 → 20분", proj: "nipa", coveredByBlock: true },
-          { text: "에어갭이라 장애를 사용자 신고 후에야 인지하던 구조에 Zabbix 하드웨어·서비스 관측 도입 - 장애 사전 감지 체계 확보", proj: "insops" },
-          { text: "표면 에러(디스크 부족)를 컨테이너→마운트→디바이스→펌웨어로 추적해 NVMe 펌웨어 이관 로직 누락을 발견·복구 - 원인 분석과 수정 작업을 하루 이상에서 수 시간 이내로 단축", proj: "insops", coveredByBlock: true },
+          { text: "MSA 전환 뒤 흩어진 로그·트레이스를 OpenTelemetry·Prometheus·Tempo·Grafana로 통합 - 원인 분석 4시간 → 20분", proj: "nipa", coveredByBlock: true },
+          { text: "디스크 부족 에러를 컨테이너→마운트→디바이스→펌웨어로 추적해 NVMe 펌웨어 이관 누락을 찾아 복구, 에어갭 현장에 Zabbix 관측 도입", proj: "insops", coveredByBlock: true },
         ],
       },
       {
         title: "네트워킹·보안",
         items: [
-          { text: "서비스 증가로 드러난 처리 오버헤드·단일 장애점(SPOF)을 Cilium(eBPF)·kube-vip 전환으로 해결 - 팀원과 설계 방향 협의하며 참여", proj: "nipa", coveredByBlock: true },
-          { text: "서비스마다 개별 관리돼 로테이션 부담이 늘던 시크릿을 OpenBao+ESO 중앙 저장·자동 주입으로 일원화 - 로테이션이 배포 재시작만으로 반영", proj: "nipa", coveredByBlock: true },
-          { text: "서비스가 각자 노출돼 보안 정책이 분산되던 구조를 Nginx 게이트웨이로 통합 - 서비스 7개의 HTTPS 종단·인증서·보안 헤더 1곳 관리, Wireshark 정보 노출 점검", proj: "kari", coveredByBlock: true },
-          { text: "작고 빈번한 타일 요청마다 반복되던 TCP 핸드셰이크 지연을 Nginx Ingress keepalive 튜닝으로 제거 - 커넥션 재사용으로 응답 지연 단축", proj: "kari", coveredByBlock: true },
-          { text: "외부 보안진단에서 지적된 CSP 미비·47개 매퍼 SQL Injection을 모두 조치", proj: "insops" },
-          { text: "사내 서버 간 통신을 OpenVPN으로 구성 - 물리적으로 분리된 서버를 안전한 터널로 연결" },
+          { text: "Cilium(eBPF)·kube-vip 전환과 control-plane 3노드 HA로 처리 오버헤드와 단일 장애점 제거(팀원과 설계)", proj: "nipa", coveredByBlock: true },
+          { text: "서비스마다 따로 관리되던 시크릿을 OpenBao + External Secrets로 중앙화, 서비스 7개의 HTTPS 종단·인증서·보안 헤더를 Nginx 게이트웨이 한 곳으로", proj: "nipa", coveredByBlock: true },
         ],
       },
       {
-        title: "메시징·데이터 파이프라인",
+        title: "GPU 분할·배치",
         items: [
-          { text: "에어갭 망연계에서 Debezium replication slot이 반복 파손되던 문제를 AOP+MyBatis Outbox 라이브러리 직접 개발로 해결 - CDC 인프라 의존 제거, 이벤트 유실 0건", proj: "kari", coveredByBlock: true },
-          { text: "TTL이 필요한 휘발성 데이터·API/쿼리 응답 캐싱을 위해 Redis를 Helm으로 K8s에 배포·운영 - RDB 스냅샷으로 재시작 시에도 데이터 유지", proj: "kari" },
-        ],
-      },
-      {
-        title: "업무 자동화",
-        items: [
-          { text: "클러스터 프로비저닝 자동화 - 셸 스크립트에서 Ansible 플레이북으로 표준화, 1~2일→2~3시간" },
-          { text: "40여 개 테이블 CRUD 계층 자동 생성 - 테이블당 30분~1시간 걸리던 보일러플레이트 작성을 몇십 초 내로 단축" },
-          { text: "FastMCP 사내 에이전트 개발 - Git·캘린더·HRWeb 통합·구글 드라이브 자동 관리 → 주 30~60분 수작업 제거" },
-          { text: "Claude 스킬·훅 기반 에이전트 개발 - 작업 계획·평가 자동화" },
+          { text: "MIG 미지원 GPU를 GPUShare로 메모리 단위 분할 - GPU 4장에서 최대 70파드 병렬 추론, 일 처리량 200 → 3,000건", proj: "kari", coveredByBlock: true },
+          { text: "기본 스케줄러가 실제 메모리를 보지 않아 생기던 OOM을 노드 메모리 50% 미만에만 배치하는 방식(SaltStack)으로 해결", proj: "kari", coveredByBlock: true },
         ],
       },
     ] as CareerGroup[],
@@ -807,7 +815,7 @@ export const PROFILE_PLATFORM = {
       title: "AIPub 폐쇄망 구축·운영 인프라",
       company: "텐(TEN)",
       period: "2026.11. ~ 진행 중",
-      badge: "설치기 개선 담당",
+      badge: "설치 파이프라인·네트워크·오퍼레이터 담당",
       resumeHide: true,
       stack: ["Kubernetes", "Helm", "helmfile", "Ansible", "Go", "Cilium", "kube-vip", "CloudNativePG", "RustFS (S3)", "OpenSearch", "Fluent Bit", "Jenkins"],
       desc: "AIPub은 GPU 클러스터 위에서 AI 워크로드를 운영하는 플랫폼으로, 프로젝트와 워크로드, GPU 분할을 자체 CRD와 컨트롤러, GPU 스케줄러로 다룹니다. 인터넷이 없는 고객사 환경에 이 플랫폼을 까는 설치기(Kubernetes, Helm, Ansible)를 맡아 설치 시간을 줄이고, 업그레이드와 노드 추가가 운영 중인 워크로드를 건드리지 않게 고치고 있습니다. 수치는 모두 사내 테스트 클러스터에서 잰 값입니다.",
@@ -1276,11 +1284,12 @@ export const PROFILE_PLATFORM = {
   ] as CareerItem[],
 
   skills: [
-    { category: "오케스트레이션·OS", items: ["Kubernetes 1.19~1.30", "Docker 19.03", "Docker Compose", "Rocky Linux", "Shell"] },
-    { category: "IaC·CI/CD", items: ["Terraform 1.15", "Ansible 2.21", "Helm", "helmfile", "Jenkins 2.568", "ArgoCD 3.4", "Flux", "Nexus 3.94", "Pulp 3.115"] },
+    { category: "CI/CD·GitOps", items: ["Jenkins 2.568", "ArgoCD 3.4", "Argo Workflows", "Flux", "Helm", "helmfile", "k6"] },
+    { category: "IaC·구성 관리", items: ["Terraform 1.15", "Ansible 2.21", "Shell", "Nexus 3.94", "Pulp 3.115"] },
+    { category: "컨테이너·오케스트레이션", items: ["Kubernetes 1.19~1.30", "kubeadm", "Operator (controller-runtime)", "Docker 19.03", "Docker Compose", "Rocky Linux"] },
     { category: "관측성", items: ["OpenTelemetry", "Prometheus 3.13", "Grafana 13.1", "Loki 3.7", "Tempo 2.10", "OpenSearch", "Fluent Bit", "VictoriaMetrics", "Zabbix 6.4"] },
-    { category: "네트워킹·보안", items: ["Cilium 1.19", "kube-vip 0.8", "Multus", "Nginx 1.26", "Envoy Gateway 1.8", "Keycloak 26.7", "OpenBao 2.6", "OpenVPN"] },
+    { category: "네트워킹·보안", items: ["Cilium 1.19", "Gateway API", "kube-vip 0.8", "Multus", "Nginx 1.26", "Envoy Gateway 1.8", "Keycloak 26.7", "OpenBao 2.6", "OpenVPN"] },
     { category: "데이터·메시징", items: ["PostgreSQL 15~18", "CloudNativePG", "RustFS (S3)", "Redis", "RabbitMQ 3.13"] },
-    { category: "언어·프레임워크", items: ["Go 1.24", "Python 3.12", "FastAPI 0.115", "Java 17", "Spring Boot 3.1"] },
+    { category: "언어", items: ["Go 1.24", "Python 3.12", "Java 17", "Spring Boot 3.1", "FastAPI 0.115"] },
   ] as SkillGroup[],
 };

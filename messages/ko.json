@@ -33,11 +33,11 @@
   },
   "about": {
     "kicker": "소개",
-    "heading": "구현에서 끝내지 않고\n인프라 구조까지 파고듭니다",
+    "heading": "배포와 운영을\n코드와 파이프라인으로",
     "factNow": "Now",
     "factRole": "Role",
     "factBase": "Base",
-    "roleSub": "인프라 중심 · 쿠버네티스 · 자동화",
+    "roleSub": "DevOps · 쿠버네티스 · GitOps",
     "periodSub": "2026.11 ~ 현재 · 총 경력 5년차"
   },
   "skills": {

@@ -37,7 +37,7 @@ const jsonLd = {
   "@type": "Person",
   name: "안영준",
   url: "https://www.ahnyoungjun.site",
-  jobTitle: "Software & Infrastructure Engineer",
+  jobTitle: "DevOps & Infrastructure Engineer",
   description: "반복되는 문제를 찾아 시스템으로 바꾸고, 모든 변화를 수치로 증명해 온 엔지니어",
   sameAs: ["https://github.com/Ahnyeongjun"],
   knowsAbout: ["Kubernetes", "Docker", "Cilium", "ArgoCD", "Go", "Python", "Spring Boot"],
