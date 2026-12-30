@@ -67,7 +67,7 @@ export const TEN_CAREER = {
   company: "텐(TEN)",
   position: "DevOps · 인프라 엔지니어",
   period: "2026.11. ~ 재직 중",
-  intro: "GPU 클러스터용 AI 플랫폼 AIPub을 폐쇄망 온프레미스에 설치·업그레이드·운영하는 DevOps 담당. 설치 파이프라인(Kubernetes, Helm, Ansible, Jenkins), 게이트웨이 네트워크(Cilium Gateway API), 설치 오퍼레이터(Go, Flux, Argo CD)를 맡음",
+  intro: "GPU 클러스터용 AI 플랫폼 AIPub을 폐쇄망 온프레미스 고객 환경에 설치·업그레이드·운영하는 일을 맡음",
   groups: [
     {
       title: "설치·릴리스 파이프라인",
@@ -742,7 +742,7 @@ export const PROFILE_PLATFORM = {
   tagline: "배포와 운영을 코드와 파이프라인으로 바꾸는 DevOps·인프라 엔지니어입니다. 폐쇄망 온프레미스에서 Kubernetes 클러스터를 처음부터 세우고, 손으로 하던 구축·배포를 Ansible·Helm·GitOps로 옮기고, 부하 시험과 관측으로 운영값을 정해 왔습니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼의 설치·업그레이드 파이프라인, 게이트웨이 네트워크, Flux·Argo CD와 함께 도는 설치 오퍼레이터를 맡고 있습니다.",
   summary: [
     {
-      head: "배포를 코드와 파이프라인으로 만듭니다",
+      head: "구축과 배포를 코드로 옮깁니다",
       body: "손으로 하던 클러스터 구축을 셸 스크립트로, 다시 Ansible 플레이북으로 옮겨 1~2일 걸리던 구축을 2~3시간으로 줄였고, 명령형 Jenkins 배포는 Argo Workflows CI와 ArgoCD GitOps로 나눠 운영 상태와 git이 어긋나는 것을 추적할 수 있게 했습니다. 지금은 Helm 설치를 의존 관계에 따라 병렬로 돌리고(336~358초 → 137~150초), 릴리스를 git 태그에서만 패키징하며, 설치를 오퍼레이터로 돌려 Flux·Argo CD가 원하는 상태를 git에서 가져오게 하고 있습니다.",
     },
     {
@@ -1118,6 +1118,7 @@ export const PROFILE_PLATFORM = {
         },
         {
           label: "라벨 품질 검증 파이프라인 구축 - 지오레퍼런싱 전수 검증으로 라벨 노이즈 성능 천장 규명 → 데이터 품질 개선 전환",
+          resumeHide: true,
           situation: "세그멘테이션 모델의 mIoU가 여러 구조·손실 함수를 바꿔봐도 특정 구간에서 더 이상 오르지 않았습니다. 원인이 모델링 쪽인지 데이터 쪽인지 불분명했습니다.",
           cause: "클래스별 오분류(FP)를 분석해보니 라벨 자체의 품질을 의심할 근거가 나왔지만, 라벨 1,204장을 사람이 전부 다시 보는 것은 비용이 컸고 라벨-영상 좌표가 실제로 어긋난 타일이 얼마나 되는지 정량화할 방법이 없었습니다.",
           actions: [
@@ -1133,6 +1134,7 @@ export const PROFILE_PLATFORM = {
         },
         {
           label: "위성 파운데이션 모델 파인튜닝·도메인 갭 분석 - DINOv3 기반 7클래스 세그멘테이션 mIoU 0.7137, ONNX 배포 13일 무중단",
+          resumeHide: true,
           situation: "위성 소스가 여러 곳(KOMPSAT·NeonSat 등)이라 한 위성으로 학습한 모델이 다른 위성 영상에서는 성능이 크게 떨어지는 도메인 갭 문제가 있었습니다.",
           cause: "일반 ImageNet 사전학습 백본은 위성 영상 특유의 분광·해상도 특성을 충분히 반영하지 못했고, 어느 백본·디코더 조합이 이 도메인에 맞는지, 도메인 갭이 얼마나 되는지 정량 근거가 없었습니다.",
           actions: [
@@ -1178,6 +1180,7 @@ export const PROFILE_PLATFORM = {
         {
           diagram: "db-api-centralize",
           label: "DB 접근 계층 중앙화(신규 구축) → 스키마 변경 영향 API 레이어로 축소",
+          resumeHide: true,
           situation: "신규 구축 프로젝트에서 각 서비스(카탈로깅, 작업 관리, 가시화 등)가 ORM으로 DB에 직접 접근하는 구조였습니다.",
           cause: "DB 접근 로직과 자격증명이 모든 서비스에 흩어져 있어 스키마가 바뀌면 여러 서비스를 동시에 수정해야 했고, Python ORM과 Go가 같은 DB를 다룰 때 접근 패턴도 서로 어긋났습니다. 언어별로 각자의 ORM 계층을 개선하는 방법도 있었지만, 스키마가 바뀔 때마다 여러 서비스를 동시에 고쳐야 하는 근본 문제 자체는 해결되지 않는 미봉책이었습니다.",
           actions: [
@@ -1214,6 +1217,7 @@ export const PROFILE_PLATFORM = {
         },
         {
           label: "외부 보안진단 지적사항 조치 → CSP 미비·SQL Injection 전량 해소",
+          resumeHide: true,
           situation: "외부 보안진단에서 CSP 미설정과 매퍼 전반의 SQL Injection이 지적됐습니다.",
           cause: "CSP 헤더가 별도로 적용돼 있지 않았고, 매퍼 상당수가 파라미터 바인딩 없이 동적 쿼리를 그대로 조립하고 있었습니다.",
           actions: [
