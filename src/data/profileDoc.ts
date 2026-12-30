@@ -68,16 +68,15 @@ export const TEN_CAREER = {
   position: "인프라 엔지니어",
   period: "2026.11. ~ 재직 중",
   items: [
-    "GPU 클러스터용 AI 플랫폼 AIPub의 폐쇄망 구축·운영 인프라 담당(Kubernetes, Helm, Ansible 기반 설치기)",
-    "Helm 차트를 하나씩 설치하던 단계를 의존 관계에 따라 병렬로 설치하도록 바꿈. 자체 DAG 러너와 helmfile 두 방식을 구현해 비교했고, 테스트 클러스터에서 336~358초가 137~150초로 줄어듦",
+    "GPU 클러스터용 AI 플랫폼 AIPub의 폐쇄망 구축·운영 인프라 담당. 설치기(Kubernetes, Helm, Ansible), 게이트웨이 네트워크(Cilium Gateway API), 설치 오퍼레이터(Flux, Argo CD)를 함께 고치고 있음",
+    "Helm 차트를 하나씩 설치하던 단계를 의존 관계에 따라 병렬로 설치하도록 바꿈. Airflow를 쓰던 경험에서 가져온 DAG 방식의 자체 러너와 helmfile 두 방식을 구현해 비교했고, 테스트 클러스터에서 336~358초가 137~150초로 줄어듦",
     "설치와 업그레이드를 되짚을 수 있게 함. 패키징 때 빠진 이미지를 검사하고, 설치한 버전을 클러스터에 기록해 설치 TUI의 사전 점검에 쓰며, 릴리스는 태그에서만 패키징(Jenkins 빌드). 업그레이드 때 DB를 바꾸지 않고 스키마만 확인하는 모드도 추가",
     "플랫폼 DB를 CloudNativePG로 분리하고, 클러스터 안 S3 호환 스토리지(RustFS)나 고객사 S3로 백업하고 그 백업에서 복원하는 데이터 모듈 작성. 이전 시험에서 쓰기가 89초 멈춤",
-    "HTTPS 진입점을 Ingress에서 Cilium Gateway API로 옮기는 선택 기능과 절차를 만들고, 비표준 포트를 쓰는 사이트에서도 사용자 IP가 남게 함. 테스트 클러스터에서 켜고 끌 때 끊김 3초 이내. 노드 장애 시험에서 찾은 설치기 버그 9건은 고쳐서 반영 준비 중",
+    "HTTPS 진입점을 Ingress에서 Cilium Gateway API로 옮기는 선택 기능과 절차를 만들고, 비표준 포트를 쓰는 사이트에서도 사용자 IP가 남게 함. 테스트 클러스터에서 켜고 끌 때 끊김 3초 이내. 게이트웨이 노드 장애 시험에서 찾은 문제(넘기는 중 노드 장애, 멈춘 helm 릴리스, VIP 재알림 등)도 고쳐 반영",
     "그 밖의 네트워크 기능과 절차. 출발지 IP 고정(Cilium Egress Gateway, kube-vip, 노드 장애 때 약 20초 끊김), 재설치 없이 마스터 IP와 VIP를 바꾸는 절차, InfiniBand 오퍼레이터 설치 검증",
-    "설치 TUI에 노드 추가·빼기·업그레이드 화면을 만들고, 노드를 추가할 때 기존 노드를 재시작하지 않게 함. 컨트롤 플레인 노드를 추가하기 전에 etcd 멤버 상태를 점검하고 실패하면 되돌리는 기능은 리뷰 중",
-    "자원과 장애 대응. 모니터링 수집기에 우선순위를 주고 구성요소 메모리 요청·한도를 부하 시험 값으로 다시 잡아, 6.1 기준 단일 노드 기본 요청이 메모리 32.4→25.8GiB, CPU 16.7→12.0코어로 줄어듦. 스토리지 정전 뒤 깨진 메트릭 데이터를 시작 전에 격리하고, 색인 거부로 빠지던 로그를 Fluent Bit에서 바로잡음",
-    "고객사 설치와 업그레이드 현장을 지원하고 이전 메이저 버전 이관 도구를 작성. 현장에서 나온 문제(시계 동기화, 깨진 OS 패키지, 이미지 받기 지연 등)는 설치기와 공개 저장소 k8s-installer에 수정으로 올림(일부 리뷰 중)",
-    "설치를 Kubernetes 오퍼레이터(Go, controller-runtime)로 돌리는 시제품을 만들어 설치·드리프트 복구·업그레이드를 시험하고, Flux와 Argo CD를 함께 쓰는 구성을 비교함(연구)",
+    "부하 시험으로 구성요소 자원값을 다시 잡음. k6로 사용자 조회(최대 300명)와 초당 요청 목표를 단계별로 올리는 시나리오를 만들고, 로그 발생기(초당 1.5만 줄)·Job 실행·추론(초당 1,200건)·감사 이벤트 부하를 함께 걸어 컴포넌트마다 최대 사용량을 잼. 요청만 크고 거의 안 쓰던 모니터링·컨트롤러는 낮추고, 한도에 부딪힌 OpenSearch·Fluent Bit·게이트웨이는 올려, 6.1 기준 단일 노드 기본 요청이 메모리 32.4→25.8GiB, CPU 16.7→12.0코어로 줄어듦",
+    "이전 메이저 버전에서 백업·재설치·복원 순서로 옮기는 이관 도구 작성. 설치기와 공개 저장소 k8s-installer에 노드 점검 전 시계 동기화, 깨진 OS 패키지 감지, 이미지 받기가 멈췄을 때의 제한 시간을 넣음",
+    "설치를 Kubernetes 오퍼레이터(Go, controller-runtime)로 돌리고, 원하는 상태는 Flux나 Argo CD가 git에서 가져오게 하는 구성을 만듦. 테스트 클러스터에서 설치·드리프트 복구·업그레이드를 시험했고, 업그레이드 전에 helm 밖에서 바뀐 필드를 찾아 멈추는 점검을 설치기에 넣음",
   ],
 };
 
@@ -709,7 +708,7 @@ export const PROFILE_PLATFORM = {
   military: PROFILE.military,
   photo: PROFILE.photo,
 
-  tagline: "단일 서버에서 운영되던 시스템을 Kubernetes 기반 온프레미스 클러스터 환경으로 확장하고, 완전한 에어갭 환경에서도 안정적인 운영 체계를 구축해온 인프라 엔지니어입니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼을 고객사 폐쇄망에 구축·운영하는 인프라(설치·업그레이드·네트워크)를 맡고 있습니다.",
+  tagline: "단일 서버에서 운영되던 시스템을 Kubernetes 기반 온프레미스 클러스터 환경으로 확장하고, 완전한 에어갭 환경에서도 안정적인 운영 체계를 구축해온 인프라 엔지니어입니다. 지금은 텐(TEN)에서 GPU 클러스터용 AI 플랫폼을 고객사 폐쇄망에 구축·운영하는 인프라를 맡아, 설치기와 게이트웨이 네트워크, Flux·Argo CD와 함께 도는 설치 오퍼레이터를 고치고 있습니다.",
   summary: [
     {
       head: "서비스가 커지는 만큼 인프라도 함께 만들어온 경험",
@@ -805,7 +804,7 @@ export const PROFILE_PLATFORM = {
 
   projects: [
     {
-      title: "AIPub 에어갭 설치기 개선",
+      title: "AIPub 폐쇄망 구축·운영 인프라",
       company: "텐(TEN)",
       period: "2026.11. ~ 진행 중",
       badge: "설치기 개선 담당",
@@ -829,7 +828,7 @@ export const PROFILE_PLATFORM = {
           cause: "순서가 목록 하나로만 정해져 있어 어떤 차트가 어떤 차트를 실제로 기다려야 하는지 드러나 있지 않았습니다.",
           actions: [
             "차트 사이의 의존 관계를 먼저 정리했습니다. 자체 CRD와 컨트롤러로 동작하는 플랫폼이라 CRD를 먼저 올리는 순서는 지키도록 했습니다.",
-            "그 관계를 따라 병렬로 설치하는 두 방식, 자체 DAG 러너와 helmfile을 각각 구현해 같은 클러스터에서 비교했습니다.",
+            "그 관계를 따라 병렬로 설치하는 두 방식, Airflow를 쓰던 경험에서 가져온 DAG 방식의 자체 러너와 helmfile을 각각 구현해 같은 클러스터에서 비교했습니다.",
           ],
           result: "테스트 클러스터에서 해당 단계가 336~358초에서 DAG 137~150초, helmfile 151초로 줄었습니다.",
           brief: [
@@ -1278,7 +1277,7 @@ export const PROFILE_PLATFORM = {
 
   skills: [
     { category: "오케스트레이션·OS", items: ["Kubernetes 1.19~1.30", "Docker 19.03", "Docker Compose", "Rocky Linux", "Shell"] },
-    { category: "IaC·CI/CD", items: ["Terraform 1.15", "Ansible 2.21", "Helm", "helmfile", "Jenkins 2.568", "ArgoCD 3.4", "Nexus 3.94", "Pulp 3.115"] },
+    { category: "IaC·CI/CD", items: ["Terraform 1.15", "Ansible 2.21", "Helm", "helmfile", "Jenkins 2.568", "ArgoCD 3.4", "Flux", "Nexus 3.94", "Pulp 3.115"] },
     { category: "관측성", items: ["OpenTelemetry", "Prometheus 3.13", "Grafana 13.1", "Loki 3.7", "Tempo 2.10", "OpenSearch", "Fluent Bit", "VictoriaMetrics", "Zabbix 6.4"] },
     { category: "네트워킹·보안", items: ["Cilium 1.19", "kube-vip 0.8", "Multus", "Nginx 1.26", "Envoy Gateway 1.8", "Keycloak 26.7", "OpenBao 2.6", "OpenVPN"] },
     { category: "데이터·메시징", items: ["PostgreSQL 15~18", "CloudNativePG", "RustFS (S3)", "Redis", "RabbitMQ 3.13"] },

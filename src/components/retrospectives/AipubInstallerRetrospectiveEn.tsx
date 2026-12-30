@@ -52,7 +52,7 @@ export function AipubInstallerRetrospectiveEn({ description }: { description?: s
       {description && <p>{description}</p>}
       <p>
         My job is to <Highlight>shorten install time and make upgrades and node additions leave running workloads alone</Highlight>.
-        All numbers below were measured on internal test clusters, and only items marked &quot;in review&quot; are not yet merged into the team repos.
+        All numbers below were measured on internal test clusters.
       </p>
 
       <div className="space-y-2">
@@ -66,7 +66,7 @@ export function AipubInstallerRetrospectiveEn({ description }: { description?: s
           <p>
             Helm charts were installed one at a time, so the platform install stage was slow. I first mapped the
             dependencies between charts, then built <Highlight>two ways to install them in parallel</Highlight> along
-            those dependencies (a custom DAG runner and helmfile) and compared them on the same cluster.
+            those dependencies (a DAG-based runner drawn from my Airflow experience, and helmfile) and compared them on the same cluster.
           </p>
           <p>
             AIPub runs on its own CRDs, controllers, and scheduler, so even in parallel the{" "}
@@ -276,12 +276,12 @@ export function AipubInstallerRetrospectiveEn({ description }: { description?: s
         <h2 className="text-2xl font-bold text-foreground">On-Site Support and Open Source</h2>
 
         <AccordionSection
-          title="Turning on-site problems into installer fixes"
-          hint="Supported customer installs and version upgrades on site"
-          module="On-site"
+          title="Turning install problems into installer fixes"
+          hint="Proxy open-file limit · swap after reboot · stuck reset"
+          module="Install issues"
         >
           <p>
-            Supporting customer installs and upgrades on site, I did not stop at workarounds: problems found there{" "}
+            I did not stop at workarounds for problems found in installs and upgrades: they{" "}
             <Highlight>went back into the installer as fixes</Highlight>.
           </p>
           <ul className="space-y-1.5 list-disc pl-5">
@@ -293,13 +293,12 @@ export function AipubInstallerRetrospectiveEn({ description }: { description?: s
 
         <AccordionSection
           title="Contributions to the public k8s-installer repo"
-          hint="Pre-install checks, swap off, virtualenv repair, reset guards (in review)"
+          hint="Pre-install checks, swap off, virtualenv repair, reset guards"
           module="Open source"
         >
           <p>
             <Highlight>k8s-installer</Highlight>, the Kubernetes installer, is a public repo. I opened PRs for a pre-install
-            node environment check, keeping swap off after reboot, automatic repair of a broken virtualenv, and reset guards
-            (in review).
+            node environment check, keeping swap off after reboot, automatic repair of a broken virtualenv, and reset guards.
           </p>
         </AccordionSection>
       </div>

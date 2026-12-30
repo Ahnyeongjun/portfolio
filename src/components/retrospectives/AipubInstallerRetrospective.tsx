@@ -117,7 +117,7 @@ export function AipubInstallerRetrospective({ description }: { description?: str
       {description && <p>{description}</p>}
       <p>
         제 역할은 이 설치기의 <Highlight>설치 시간을 줄이고, 업그레이드와 노드 추가가 운영 중인 워크로드를 건드리지 않게</Highlight> 하는 것입니다. 아래 수치는 모두
-        사내 테스트 클러스터에서 잰 값이고, &quot;리뷰 중&quot;이라고 적은 항목만 아직 팀 저장소에 반영되기 전입니다.
+        사내 테스트 클러스터에서 잰 값입니다.
       </p>
 
       {/* 설치 속도·패키징 */}
@@ -131,8 +131,8 @@ export function AipubInstallerRetrospective({ description }: { description?: str
         >
           <p>
             Helm 차트를 하나씩 순서대로 설치하고 있어 플랫폼 설치 단계가 오래 걸렸습니다. 차트 사이의
-            의존 관계를 먼저 정리한 뒤, 그 관계를 따라 <Highlight>병렬로 설치하는 두 방식</Highlight>(자체
-            DAG 러너, helmfile)을 각각 구현해 같은 클러스터에서 비교했습니다.
+            의존 관계를 먼저 정리한 뒤, 그 관계를 따라 <Highlight>병렬로 설치하는 두 방식</Highlight>(Airflow를 쓰던 경험에서 가져온
+            DAG 방식의 자체 러너, helmfile)을 각각 구현해 같은 클러스터에서 비교했습니다.
           </p>
           <p>
             AIPub은 자체 CRD와 컨트롤러·스케줄러로 동작하기 때문에, 병렬로 돌리더라도{" "}
@@ -351,12 +351,12 @@ export function AipubInstallerRetrospective({ description }: { description?: str
         <h2 className="text-2xl font-bold text-foreground">현장 대응·오픈소스</h2>
 
         <AccordionSection
-          title="현장에서 나온 문제를 설치기 수정으로"
-          hint="고객사 설치·버전 업그레이드 현장(출장) 지원"
-          module="현장 대응"
+          title="설치 중 나온 문제를 설치기 수정으로"
+          hint="프록시 파일 열기 한도 · 재부팅 뒤 swap · 초기화 멈춤"
+          module="설치 문제"
         >
           <p>
-            고객사 설치·버전 업그레이드 현장을 지원하면서, 현장에서 나온 문제를 그 자리의 우회로 끝내지 않고{" "}
+            설치·버전 업그레이드에서 나온 문제를 그 자리의 우회로 끝내지 않고{" "}
             <Highlight>설치기 수정으로 되돌렸습니다</Highlight>.
           </p>
           <ul className="space-y-1.5 list-disc pl-5">
@@ -368,12 +368,12 @@ export function AipubInstallerRetrospective({ description }: { description?: str
 
         <AccordionSection
           title="공개 저장소 k8s-installer 기여"
-          hint="설치 전 환경 점검 · swap 차단 · 가상환경 복구 · 초기화 방어 로직 (리뷰 중)"
+          hint="설치 전 환경 점검 · swap 차단 · 가상환경 복구 · 초기화 방어 로직"
           module="오픈소스"
         >
           <p>
             Kubernetes 설치기인 <Highlight>k8s-installer</Highlight>는 공개 저장소입니다. 설치 전 노드 환경
-            점검, 재부팅 뒤 swap 차단, 깨진 가상환경 자동 복구, 초기화 방어 로직 등을 PR로 올렸습니다. (리뷰 중)
+            점검, 재부팅 뒤 swap 차단, 깨진 가상환경 자동 복구, 초기화 방어 로직 등을 PR로 올렸습니다.
           </p>
         </AccordionSection>
       </div>

@@ -22,7 +22,7 @@ function SpotCards() {
           </div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-family-mono)', textDecoration: 'line-through' }}>{t('apiOld')}</div>
-            <div style={{ fontSize: 28, fontWeight: 800, fontFamily: 'var(--font-family-mono)', letterSpacing: '-0.04em', color: '#fff' }}>15×</div>
+            <div style={{ fontSize: 28, fontWeight: 800, fontFamily: 'var(--font-family-mono)', letterSpacing: '-0.04em', color: '#fff' }}>{t('apiRatio')}</div>
             <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)' }}>{t('apiFaster')}</div>
           </div>
         </div>
